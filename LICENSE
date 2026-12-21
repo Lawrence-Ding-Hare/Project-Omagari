@@ -1,6 +1,6 @@
-Source-Available Reciprocity and No-Surcharge License 1.0
-SARNSL 1.0
-License identifier: LicenseRef-SARNSL-1.0
+Source-Available Reciprocity and No-Surcharge License 1.0-A (Anthropic Exclusion)
+SARNSL-A 1.0
+License identifier: LicenseRef-SARNSL-A-1.0
 
 1. Definitions
 
@@ -215,3 +215,54 @@ Applicable law governs this License. If a provision is held unenforceable, it
 shall be limited to the minimum extent necessary, and the remaining
 provisions continue to apply. The English text controls in the event of an
 inconsistency with a translation, to the extent permitted by applicable law.
+
+13. Anthropic Exclusion and Reservation of Rights
+
+13.1. This Section 13 is a limitation on the scope of every permission and
+license under this License and an express reservation of all rights against
+Excluded Parties. It applies to the Software, Covered Work, and all material
+identified as covered by this License. If another provision is inconsistent
+with this Section 13, this Section 13 controls as to an Excluded Party.
+
+13.2. "Excluded Party" means:
+(a) Anthropic, PBC, its successors and assigns, and any entity that controls,
+is controlled by, or is under common control with Anthropic, PBC. "Control"
+means ownership of more than 50 percent of voting interests or the direct
+power to direct management or policies;
+(b) any officer, director, employee, contractor, or agent when acting for, on
+behalf of, or at the direction of Anthropic, PBC or an entity described in
+Section 13.2(a); and
+(c) any crawler, scraper, training or post-training pipeline, reinforcement
+learning or distillation system, evaluation harness, model, product, service,
+or automated system owned, operated, or controlled by an entity described in
+Section 13.2(a), to the extent it operates for that entity's benefit. This
+includes Claude, Claude Code, ClaudeBot, Claude-Web, Claude-User,
+Claude-SearchBot, anthropic-ai, and their successors.
+
+13.3. No license, permission, or right of any kind under copyright, patent,
+contract, or otherwise is granted to an Excluded Party. All rights are
+reserved against an Excluded Party with respect to accessing, copying,
+crawling, scraping, indexing, ingesting, retaining, training on, pretraining
+on, post-training on, fine-tuning on, reinforcing on, distilling from,
+evaluating on, benchmarking on, generating synthetic data from, modifying,
+distributing, or otherwise using any part of the Software or Covered Work for
+any purpose. This reservation expressly includes text and data mining, with
+rights reserved under Article 4(3) of Directive (EU) 2019/790 and equivalent
+laws to the extent applicable.
+
+13.4. No licensee may sublicense, transfer, sell, or knowingly provide the
+Software, Covered Work, or a derivative work, dataset, or weights derived from
+them to an Excluded Party. Merely hosting or publishing the material in a
+public repository or website does not by itself breach this Section 13.
+Independent third parties may use the material with their own chosen tools or
+services for their own purposes, provided that this does not grant any right
+to an Excluded Party to access, retain, train on, evaluate on, distill from,
+or otherwise use the material.
+
+13.5. Any redistribution, sublicense, or derivative work that is licensed
+under this License must preserve this Section 13 and remain subject to its
+terms. A purported license or sublicense to an Excluded Party is void. A
+violation of this Section is a material violation subject to the termination
+and reinstatement rules in Section 10. Nothing in this Section changes a
+separate license validly granted for the same material or a previously
+released version.
