@@ -6,23 +6,28 @@
 
 > **云端 M9 二瞬相关内容仅供学习参考，公开发布包不包含二瞬。**
 
-## 当前最新正式版（`v1.1.0-AnyCam-v43`）
+## 当前最新正式版（`v1.1.0-AnyCam-v52`）
 
 适用于国行 **HyperOS `OS4.0.5.0.XOACNXM` / `OS4.0.4.0.XOACNXM`**（需已开启核心破解），分支：[`@AlbertD_ver_AnyCam`](https://github.com/Lawrence-Ding-Hare/Project-Omagari/tree/@AlbertD_ver_AnyCam) · [最新发布与下载](https://github.com/Lawrence-Ding-Hare/Project-Omagari/releases/latest)
 
 本版仅包含以下 **2 个模块 ZIP**（不含云端二瞬）：
 
-- **`15U-Leica-Cam-1.1.0-AnyCam-v43.zip`**（`458,171,473` B）：
+- **`15U-Leica-Cam-1.1.0-AnyCam-v52.zip`**（`458,180,869` B）：
   - 在 `1.1.0` 徕卡一瞬基线上集成独立 **`AnyCam`** 模式（`moduleIndex = 0x101`），与「徕卡一瞬」（`0x100`）完全隔离：
     - 内置 **8/8** 上游 v1.4.0 C++17 色彩引擎与 30 个离线资产 + `profiles.bin`（`M9`、`M10-R`、`M240`、富士 `X100VI` 20 种胶片模拟、哈苏 `X2D II` 6 种、OPPO `X9/X8/X7 Ultra`、FotuFilm 44 款胶片、`ARRI LogC3` 需外部 `.cube` LUT）。
-    - 真实多摄 `m9v1` / `uw232` RAW10 管线 + 4 线程并行加速（骁龙 8 Elite 实测：`m9` `830 ms`、`m240p` `751–869 ms`、`fuji` `1499 ms`、`oppo` `2775 ms`）。
-    - 双层白平衡 + 复用原生专业模式刻度条（主题色随 `B.z()` 动态跟随，徕卡模式保留「跟随相机」且刻度 `A` 即自动）。
-    - 60fps 原生硬件 `GL_TEXTURE_3D` 实时预览（`10–21 ms` 更新，亮度/色度去叠加防死黑与爆饱和，黑白/Acros/Mono 自动保持 100% 纯黑白）。
-  - 相对 `1.1.0` 基线仅修改 7 个文件，其余底层库与校验字节级一致；已通过 `camera_is_previous()` 支持旧版 `1.1.0` 平滑覆盖升级。
+    - **画质与色彩升级（`v44–v52`）**：
+      - 基于「徕卡一瞬 M9」同曝光实拍拟合 `baselineEv`（`clamp(-1.15 + log2Isp + 0.75 * log2Adrc, -1.20, 0.40)`），解决室内大白墙过亮与大光比暗部偏黑。
+      - `clip_wb_highlights_strip` 彻底修复荧光灯管等高光削顶后的品红/粉边伪色（8 引擎统一受益，正常像素零改动）。
+      - `RCD-lite` 边缘导向去马赛克 + ISO 自适应 YCbCr 色度降噪（替代 Malvar 5×5，保持零涂抹锐度）。
+      - `64³ (512×512)` 硬件 `GL_TEXTURE_3D` 实时预览 LUT（`32³` 采样网格展开，切换约 `20–50 ms`）+ 四摄 DCP 与实时 CCT（`>300K`）动态刷新。
+      - 富士「标准 / 氛围优先 / 白色优先」、4 个经典预设（`CC胶片 / NC复古 / NN日系 / Acros暖`）及最多 8 个自定义配方保存。
+      - 支持 `/sdcard/Android/data/com.android.camera/files/anycam/` 外置资产覆盖（含 `profiles.bin`、引擎 `.bin` 与 `arri/LUTs/*.cube`），包内资产保留 100% 离线兜底。
+      - 签名锁强校验（`82a1d167...`）+ 冷启动预览 LUT 原子写入/重试加固。
+  - 相对 `v43` 基线仅修改 7 个文件，其余底层库与校验字节级一致；已通过 `camera_is_previous()` 支持 `v43` 与旧版 `1.1.0` 无缝覆盖升级。
 - **`15U-LeicaMoment-Gallery-r33-Public-OS4050.zip`**（`171,739,714` B）：
   - 相册公开版（`No Cloud`，**不含云端二瞬**），保留全系小米徕卡水印、WestCoast 联名、原画调色、17U 照片与视频滤镜及增益图对齐。
 
-完整哈希与防变砖审计见 [AnyCam v43 发布与校验说明](docs/AnyCam-v43-发布与校验说明.md)。
+完整哈希与防变砖审计见 [AnyCam v52 发布与校验说明](docs/AnyCam-v52-发布与校验说明.md)（历史说明：[AnyCam v43](docs/AnyCam-v43-发布与校验说明.md)）。
 
 ## 故障排查与文档
 
